@@ -1,0 +1,1893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learn Turkish</title>
+<style>
+/* ========== CSS VARIABLES & THEME ========== */
+:root {
+  --bg: #f0f5f1;
+  --bg-card: #ffffff;
+  --bg-nav: #ffffff;
+  --text: #1a2e1f;
+  --text-secondary: #5a7362;
+  --text-muted: #8fa898;
+  --primary: #2d9f5b;
+  --primary-light: #e8f5ee;
+  --primary-dark: #1e7a42;
+  --secondary: #3a8fd4;
+  --secondary-light: #e3f0fc;
+  --accent: #f59e0b;
+  --accent-light: #fef3c7;
+  --danger: #ef4444;
+  --danger-light: #fee2e2;
+  --success: #10b981;
+  --success-light: #d1fae5;
+  --border: #d4e0d8;
+  --shadow: 0 2px 12px rgba(30, 80, 50, 0.08);
+  --shadow-lg: 0 8px 30px rgba(30, 80, 50, 0.12);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --radius-xs: 6px;
+  --font-display: 'Baloo 2', 'Segoe UI', sans-serif;
+  --font-body: 'Nunito', 'Segoe UI', sans-serif;
+  --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-theme="dark"] {
+  --bg: #0f1a13;
+  --bg-card: #1a2e1f;
+  --bg-nav: #162219;
+  --text: #e8f5ee;
+  --text-secondary: #a3c4ad;
+  --text-muted: #6b8f76;
+  --primary: #3dbb6e;
+  --primary-light: #1a3d28;
+  --primary-dark: #5cd88a;
+  --border: #2a4a33;
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.4);
+  --secondary-light: #1a2d3d;
+  --accent-light: #3d3010;
+  --danger-light: #3d1a1a;
+  --success-light: #1a3d2a;
+}
+
+/* ========== FONTS (loaded inline for no-dependency) ========== */
+@font-face {
+  font-family: 'Baloo 2';
+  font-weight: 400 800;
+  font-display: swap;
+  src: local('Baloo 2');
+}
+
+/* ========== RESET & BASE ========== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  transition: background var(--transition), color var(--transition);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ========== BACKGROUND PATTERN ========== */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(45, 159, 91, 0.06) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(58, 143, 212, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(245, 158, 11, 0.03) 0%, transparent 40%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ========== LAYOUT ========== */
+.app { position: relative; z-index: 1; padding-bottom: 80px; }
+
+/* ========== TOP NAV ========== */
+.top-nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--bg-nav);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+  padding: 12px 20px;
+  display: flex; align-items: center; justify-content: space-between;
+  transition: background var(--transition);
+}
+.nav-brand {
+  display: flex; align-items: center; gap: 10px;
+  font-family: var(--font-display);
+  font-weight: 700; font-size: 1.25rem;
+  color: var(--primary);
+  cursor: pointer;
+}
+.nav-brand .flag { font-size: 1.5rem; }
+.nav-stats {
+  display: flex; align-items: center; gap: 16px;
+}
+.stat-badge {
+  display: flex; align-items: center; gap: 5px;
+  font-size: 0.85rem; font-weight: 700;
+  color: var(--text-secondary);
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: var(--primary-light);
+  transition: all var(--transition);
+}
+.stat-badge .icon { font-size: 1rem; }
+.stat-badge.xp { color: var(--accent); background: var(--accent-light); }
+.stat-badge.streak { color: var(--danger); background: var(--danger-light); }
+
+/* Dark mode toggle */
+.theme-toggle {
+  width: 40px; height: 40px;
+  border: none; border-radius: 50%;
+  background: var(--primary-light);
+  color: var(--text-secondary);
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all var(--transition);
+}
+.theme-toggle:hover { background: var(--primary); color: white; transform: rotate(30deg); }
+
+/* ========== BOTTOM NAV ========== */
+.bottom-nav {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
+  background: var(--bg-nav);
+  border-top: 1px solid var(--border);
+  display: flex; justify-content: space-around;
+  padding: 8px 0 calc(8px + env(safe-area-inset-bottom));
+  transition: background var(--transition);
+}
+.nav-item {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: 6px 16px;
+  border: none; background: none;
+  color: var(--text-muted);
+  font-size: 0.7rem; font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition);
+  border-radius: var(--radius-sm);
+}
+.nav-item .nav-icon { font-size: 1.4rem; transition: transform var(--transition); }
+.nav-item.active { color: var(--primary); }
+.nav-item.active .nav-icon { transform: scale(1.15); }
+.nav-item:hover { color: var(--primary); }
+
+/* ========== SCREEN CONTAINER ========== */
+.screen {
+  display: none;
+  padding: 20px;
+  max-width: 600px;
+  margin: 0 auto;
+  animation: fadeIn 0.3s ease;
+}
+.screen.active { display: block; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ========== HOME SCREEN ========== */
+.hero {
+  text-align: center;
+  padding: 40px 20px 30px;
+}
+.hero-emoji { font-size: 4rem; margin-bottom: 12px; display: block; animation: float 3s ease-in-out infinite; }
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+.hero p {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  margin-bottom: 24px;
+}
+
+/* Progress ring */
+.progress-ring-container {
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  margin-bottom: 30px;
+}
+.progress-ring { position: relative; width: 120px; height: 120px; }
+.progress-ring svg { transform: rotate(-90deg); }
+.progress-ring circle {
+  fill: none; stroke-width: 8; stroke-linecap: round;
+  transition: stroke-dashoffset 1s ease;
+}
+.progress-ring .bg { stroke: var(--border); }
+.progress-ring .fg { stroke: var(--primary); }
+.progress-ring .pct {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.6rem; font-weight: 800;
+  color: var(--primary);
+}
+.progress-label { font-size: 0.85rem; color: var(--text-muted); font-weight: 600; }
+
+/* CTA Button */
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 14px 36px;
+  background: var(--primary);
+  color: white;
+  border: none; border-radius: 50px;
+  font-size: 1.05rem; font-weight: 700;
+  font-family: var(--font-body);
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(45, 159, 91, 0.3);
+  transition: all var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
+  transition: opacity var(--transition);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(45, 159, 91, 0.4);
+}
+.btn-primary:active { transform: translateY(0); }
+
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 24px;
+  background: var(--bg-card);
+  color: var(--text);
+  border: 2px solid var(--border);
+  border-radius: 50px;
+  font-size: 0.9rem; font-weight: 700;
+  font-family: var(--font-body);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.btn-secondary:hover { border-color: var(--primary); color: var(--primary); }
+
+/* Streak card */
+.streak-card {
+  background: linear-gradient(135deg, #ff6b35, #f59e0b);
+  border-radius: var(--radius);
+  padding: 20px;
+  color: white;
+  display: flex; align-items: center; gap: 16px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 20px rgba(245, 158, 11, 0.25);
+}
+.streak-card .streak-fire { font-size: 2.5rem; }
+.streak-card .streak-info h3 { font-size: 1.4rem; font-weight: 800; }
+.streak-card .streak-info p { font-size: 0.85rem; opacity: 0.9; }
+
+/* Level cards on home */
+.levels-section { margin-top: 10px; }
+.levels-section h2 {
+  font-family: var(--font-display);
+  font-size: 1.3rem; font-weight: 700;
+  margin-bottom: 14px;
+  color: var(--text);
+}
+.level-card {
+  background: var(--bg-card);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  margin-bottom: 12px;
+  display: flex; align-items: center; gap: 14px;
+  cursor: pointer;
+  transition: all var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+.level-card:hover { border-color: var(--primary); transform: translateX(4px); }
+.level-card.completed { border-color: var(--success); }
+.level-card.locked { opacity: 0.5; pointer-events: none; }
+.level-card .level-icon {
+  width: 50px; height: 50px;
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+.level-card .level-info { flex: 1; }
+.level-card .level-info h3 { font-size: 1rem; font-weight: 700; margin-bottom: 2px; }
+.level-card .level-info p { font-size: 0.8rem; color: var(--text-muted); }
+.level-card .level-progress {
+  width: 100%; height: 6px;
+  background: var(--border);
+  border-radius: 3px;
+  margin-top: 8px;
+  overflow: hidden;
+}
+.level-card .level-progress .fill {
+  height: 100%;
+  background: var(--primary);
+  border-radius: 3px;
+  transition: width 0.5s ease;
+}
+.level-card .check { font-size: 1.4rem; color: var(--success); }
+
+/* ========== LESSONS SCREEN ========== */
+.lesson-header {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 20px;
+}
+.back-btn {
+  width: 40px; height: 40px;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-card);
+  color: var(--text);
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all var(--transition);
+}
+.back-btn:hover { border-color: var(--primary); color: var(--primary); }
+.lesson-header h2 {
+  font-family: var(--font-display);
+  font-size: 1.4rem; font-weight: 700;
+}
+
+.lesson-progress-bar {
+  width: 100%; height: 10px;
+  background: var(--border);
+  border-radius: 5px;
+  margin-bottom: 24px;
+  overflow: hidden;
+}
+.lesson-progress-bar .fill {
+  height: 100%; background: var(--primary);
+  border-radius: 5px;
+  transition: width 0.4s ease;
+}
+
+/* Word card */
+.word-card {
+  background: var(--bg-card);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  padding: 30px 24px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  margin-bottom: 20px;
+  animation: cardIn 0.4s ease;
+}
+@keyframes cardIn {
+  from { opacity: 0; transform: scale(0.95) translateY(10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+.word-card .turkish {
+  font-family: var(--font-display);
+  font-size: 2.2rem; font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 6px;
+}
+.word-card .pronunciation {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  font-style: italic;
+  margin-bottom: 12px;
+}
+.word-card .english {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 16px;
+}
+.word-card .speak-btn {
+  width: 50px; height: 50px;
+  border-radius: 50%;
+  border: 2px solid var(--primary);
+  background: var(--primary-light);
+  color: var(--primary);
+  font-size: 1.3rem;
+  cursor: pointer;
+  transition: all var(--transition);
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.word-card .speak-btn:hover { background: var(--primary); color: white; transform: scale(1.1); }
+.word-card .speak-btn:active { transform: scale(0.95); }
+
+.lesson-nav {
+  display: flex; gap: 10px; justify-content: center;
+}
+.lesson-nav button {
+  padding: 12px 28px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  font-family: var(--font-body);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.lesson-nav .prev-btn {
+  background: var(--bg-card);
+  color: var(--text);
+  border: 2px solid var(--border);
+}
+.lesson-nav .prev-btn:hover { border-color: var(--primary); }
+.lesson-nav .next-btn {
+  background: var(--primary);
+  color: white;
+  border: none;
+  box-shadow: 0 3px 10px rgba(45, 159, 91, 0.25);
+}
+.lesson-nav .next-btn:hover { transform: translateY(-2px); }
+
+/* ========== QUIZ SCREEN ========== */
+.quiz-card {
+  background: var(--bg-card);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px 20px;
+  box-shadow: var(--shadow);
+  margin-bottom: 20px;
+  animation: cardIn 0.4s ease;
+}
+.quiz-card .question-num {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+.quiz-card .question {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.quiz-card .question-sub {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 20px;
+}
+
+.quiz-options { display: flex; flex-direction: column; gap: 10px; }
+.quiz-option {
+  padding: 14px 18px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  color: var(--text);
+  font-size: 1rem; font-weight: 600;
+  font-family: var(--font-body);
+  cursor: pointer;
+  transition: all var(--transition);
+  text-align: left;
+  display: flex; align-items: center; gap: 10px;
+}
+.quiz-option:hover { border-color: var(--primary); background: var(--primary-light); }
+.quiz-option.correct {
+  border-color: var(--success); background: var(--success-light);
+  color: var(--success);
+  animation: pulse 0.4s ease;
+}
+.quiz-option.wrong {
+  border-color: var(--danger); background: var(--danger-light);
+  color: var(--danger);
+  animation: shake 0.4s ease;
+}
+.quiz-option .option-letter {
+  width: 28px; height: 28px;
+  border-radius: 8px;
+  background: var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.8rem; font-weight: 800;
+  flex-shrink: 0;
+}
+@keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.02); } }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+.quiz-result {
+  text-align: center;
+  padding: 30px 20px;
+}
+.quiz-result .score-circle {
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  background: var(--primary-light);
+  border: 4px solid var(--primary);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 16px;
+  font-family: var(--font-display);
+  font-size: 2rem; font-weight: 800;
+  color: var(--primary);
+}
+.quiz-result h2 { font-family: var(--font-display); font-size: 1.5rem; margin-bottom: 8px; }
+.quiz-result p { color: var(--text-secondary); margin-bottom: 20px; }
+.quiz-result .xp-earned {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 20px;
+  background: var(--accent-light);
+  color: var(--accent);
+  border-radius: 50px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+/* ========== FLASHCARDS ========== */
+.flashcard-container {
+  perspective: 1000px;
+  margin-bottom: 24px;
+}
+.flashcard {
+  width: 100%; min-height: 220px;
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+}
+.flashcard.flipped { transform: rotateY(180deg); }
+.flashcard-face {
+  position: absolute; inset: 0;
+  background: var(--bg-card);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  padding: 30px;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  backface-visibility: hidden;
+  box-shadow: var(--shadow);
+}
+.flashcard-back { transform: rotateY(180deg); }
+.flashcard-face .lang-label {
+  font-size: 0.75rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1.5px;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+.flashcard-face .word {
+  font-family: var(--font-display);
+  font-size: 2rem; font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 6px;
+}
+.flashcard-back .word { color: var(--secondary); }
+.flashcard-face .hint {
+  font-size: 0.85rem; color: var(--text-muted);
+  margin-top: 14px;
+}
+.flashcard-counter {
+  text-align: center; font-size: 0.85rem;
+  color: var(--text-muted); font-weight: 600;
+  margin-bottom: 16px;
+}
+.flashcard-actions {
+  display: flex; gap: 10px; justify-content: center;
+}
+
+/* ========== TYPING PRACTICE ========== */
+.typing-card {
+  background: var(--bg-card);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  margin-bottom: 20px;
+}
+.typing-card .prompt-label {
+  font-size: 0.8rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+.typing-card .prompt-word {
+  font-family: var(--font-display);
+  font-size: 2rem; font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 20px;
+}
+.typing-card .prompt-pronunciation {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  font-style: italic;
+  margin-bottom: 16px;
+}
+.typing-input-group {
+  display: flex; gap: 8px;
+  max-width: 400px;
+  margin: 0 auto;
+}
+.typing-input-group input {
+  flex: 1;
+  padding: 12px 16px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 1rem; font-weight: 600;
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  outline: none;
+  transition: border-color var(--transition);
+}
+.typing-input-group input:focus { border-color: var(--primary); }
+.typing-input-group input.correct { border-color: var(--success); background: var(--success-light); }
+.typing-input-group input.wrong { border-color: var(--danger); background: var(--danger-light); }
+.typing-input-group .check-btn {
+  padding: 12px 20px;
+  background: var(--primary); color: white;
+  border: none; border-radius: var(--radius-sm);
+  font-weight: 700; font-family: var(--font-body);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.typing-input-group .check-btn:hover { background: var(--primary-dark); }
+
+.typing-feedback {
+  margin-top: 14px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  min-height: 24px;
+}
+.typing-score {
+  display: flex; justify-content: center; gap: 20px;
+  margin-top: 16px;
+}
+.typing-score .ts {
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.85rem; font-weight: 700;
+}
+.typing-score .ts.right { background: var(--success-light); color: var(--success); }
+.typing-score .ts.wrong-s { background: var(--danger-light); color: var(--danger); }
+
+/* ========== CHATBOT ========== */
+.chat-container {
+  background: var(--bg-card);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.chat-header {
+  padding: 14px 18px;
+  background: var(--primary);
+  color: white;
+  font-weight: 700;
+  display: flex; align-items: center; gap: 10px;
+}
+.chat-header .bot-avatar {
+  width: 34px; height: 34px;
+  background: rgba(255,255,255,0.25);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+}
+.chat-messages {
+  height: 350px;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.chat-msg {
+  max-width: 80%;
+  padding: 10px 14px;
+  border-radius: 16px;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  animation: msgIn 0.3s ease;
+}
+@keyframes msgIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.chat-msg.bot {
+  align-self: flex-start;
+  background: var(--primary-light);
+  color: var(--text);
+  border-bottom-left-radius: 4px;
+}
+.chat-msg.user {
+  align-self: flex-end;
+  background: var(--primary);
+  color: white;
+  border-bottom-right-radius: 4px;
+}
+.chat-input-row {
+  display: flex; gap: 8px;
+  padding: 12px;
+  border-top: 1px solid var(--border);
+}
+.chat-input-row input {
+  flex: 1;
+  padding: 10px 14px;
+  border: 2px solid var(--border);
+  border-radius: 50px;
+  font-size: 0.9rem;
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  outline: none;
+}
+.chat-input-row input:focus { border-color: var(--primary); }
+.chat-input-row button {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: var(--primary); color: white;
+  border: none; font-size: 1.1rem;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.chat-input-row button:hover { background: var(--primary-dark); }
+
+/* ========== ACHIEVEMENTS ========== */
+.achievements-grid { display: flex; flex-direction: column; gap: 10px; }
+.achievement {
+  display: flex; align-items: center; gap: 14px;
+  padding: 14px 16px;
+  background: var(--bg-card);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  transition: all var(--transition);
+}
+.achievement.unlocked { border-color: var(--accent); }
+.achievement.locked { opacity: 0.45; }
+.achievement .ach-icon {
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+.achievement.unlocked .ach-icon { background: var(--accent-light); }
+.achievement.locked .ach-icon { background: var(--border); filter: grayscale(1); }
+.achievement .ach-info h4 { font-size: 0.95rem; font-weight: 700; }
+.achievement .ach-info p { font-size: 0.78rem; color: var(--text-muted); }
+
+/* ========== CONFETTI ========== */
+.confetti-container {
+  position: fixed; inset: 0;
+  pointer-events: none; z-index: 9999;
+  overflow: hidden;
+}
+.confetti-piece {
+  position: absolute;
+  width: 10px; height: 10px;
+  top: -10px;
+  animation: confettiFall 3s ease-in forwards;
+}
+@keyframes confettiFall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+/* ========== TOAST ========== */
+.toast {
+  position: fixed;
+  top: 70px; left: 50%;
+  transform: translateX(-50%) translateY(-20px);
+  background: var(--bg-card);
+  border: 2px solid var(--primary);
+  border-radius: var(--radius-sm);
+  padding: 12px 24px;
+  font-weight: 700; font-size: 0.9rem;
+  color: var(--text);
+  box-shadow: var(--shadow-lg);
+  z-index: 200;
+  opacity: 0;
+  transition: all 0.3s ease;
+  display: flex; align-items: center; gap: 8px;
+  pointer-events: none;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ========== SECTION HEADINGS ========== */
+.section-heading {
+  font-family: var(--font-display);
+  font-size: 1.3rem; font-weight: 700;
+  margin-bottom: 16px;
+  color: var(--text);
+  display: flex; align-items: center; gap: 8px;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 480px) {
+  .hero h1 { font-size: 1.7rem; }
+  .word-card .turkish { font-size: 1.8rem; }
+  .quiz-card .question-sub { font-size: 1.5rem; }
+  .nav-stats { gap: 8px; }
+  .stat-badge { font-size: 0.75rem; padding: 3px 8px; }
+  .screen { padding: 14px; }
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <!-- ===== TOP NAV ===== -->
+  <nav class="top-nav">
+    <div class="nav-brand" onclick="showScreen('home')">
+      <span class="flag">🇹🇷</span>
+      <span>TürkçeYol</span>
+    </div>
+    <div class="nav-stats">
+      <div class="stat-badge streak" id="navStreak"><span class="icon">🔥</span> <span id="streakNum">0</span></div>
+      <div class="stat-badge xp" id="navXP"><span class="icon">⭐</span> <span id="xpNum">0</span></div>
+      <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode" id="themeBtn">🌙</button>
+    </div>
+  </nav>
+
+  <!-- ===== HOME SCREEN ===== -->
+  <div class="screen active" id="screen-home">
+    <div class="hero">
+      <span class="hero-emoji">🕌</span>
+      <h1>Learn Turkish</h1>
+      <p>Master Turkish step by step — from greetings to conversations</p>
+    </div>
+
+    <div class="streak-card" id="streakCard">
+      <span class="streak-fire">🔥</span>
+      <div class="streak-info">
+        <h3 id="streakDays">0 Day Streak</h3>
+        <p>Keep learning daily to grow your streak!</p>
+      </div>
+    </div>
+
+    <div class="progress-ring-container">
+      <div class="progress-ring">
+        <svg width="120" height="120">
+          <circle class="bg" cx="60" cy="60" r="52"/>
+          <circle class="fg" id="progressRing" cx="60" cy="60" r="52"
+            stroke-dasharray="326.7" stroke-dashoffset="326.7"/>
+        </svg>
+        <div class="pct" id="progressPct">0%</div>
+      </div>
+      <span class="progress-label">Overall Progress</span>
+    </div>
+
+    <button class="btn-primary" onclick="continueLesson()" style="display:block;margin:0 auto 30px;">
+      ▶ Continue Learning
+    </button>
+
+    <div class="levels-section">
+      <h2>📚 Your Lessons</h2>
+      <div id="levelCards"></div>
+    </div>
+  </div>
+
+  <!-- ===== LESSON SCREEN ===== -->
+  <div class="screen" id="screen-lesson">
+    <div class="lesson-header">
+      <button class="back-btn" onclick="showScreen('home')">←</button>
+      <h2 id="lessonTitle">Lesson</h2>
+    </div>
+    <div class="lesson-progress-bar"><div class="fill" id="lessonProgressFill"></div></div>
+    <div id="wordCardArea"></div>
+    <div class="lesson-nav">
+      <button class="prev-btn" id="prevWordBtn" onclick="prevWord()">← Back</button>
+      <button class="next-btn" id="nextWordBtn" onclick="nextWord()">Next →</button>
+    </div>
+  </div>
+
+  <!-- ===== QUIZ SCREEN ===== -->
+  <div class="screen" id="screen-quiz">
+    <div class="lesson-header">
+      <button class="back-btn" onclick="showScreen('home')">←</button>
+      <h2>Quiz Time!</h2>
+    </div>
+    <div class="lesson-progress-bar"><div class="fill" id="quizProgressFill"></div></div>
+    <div id="quizArea"></div>
+  </div>
+
+  <!-- ===== PRACTICE (FLASHCARDS) ===== -->
+  <div class="screen" id="screen-practice">
+    <div class="lesson-header">
+      <button class="back-btn" onclick="showScreen('home')">←</button>
+      <h2>🃏 Flashcards</h2>
+    </div>
+    <div class="flashcard-counter" id="flashcardCounter">1 / 10</div>
+    <div class="flashcard-container">
+      <div class="flashcard" id="flashcard" onclick="flipCard()">
+        <div class="flashcard-face flashcard-front">
+          <span class="lang-label">Turkish</span>
+          <span class="word" id="fcFrontWord">Merhaba</span>
+          <span class="hint">Tap to reveal</span>
+        </div>
+        <div class="flashcard-face flashcard-back">
+          <span class="lang-label">English</span>
+          <span class="word" id="fcBackWord">Hello</span>
+        </div>
+      </div>
+    </div>
+    <div class="flashcard-actions">
+      <button class="btn-secondary" onclick="prevFlashcard()">← Previous</button>
+      <button class="btn-primary" onclick="nextFlashcard()">Next →</button>
+    </div>
+  </div>
+
+  <!-- ===== TYPING PRACTICE ===== -->
+  <div class="screen" id="screen-typing">
+    <div class="lesson-header">
+      <button class="back-btn" onclick="showScreen('home')">←</button>
+      <h2>⌨️ Typing Practice</h2>
+    </div>
+    <div class="typing-card">
+      <div class="prompt-label">Translate to English</div>
+      <div class="prompt-word" id="typingWord">Merhaba</div>
+      <div class="prompt-pronunciation" id="typingPron">[mer-ha-ba]</div>
+      <div class="typing-input-group">
+        <input type="text" id="typingInput" placeholder="Type translation..." autocomplete="off"/>
+        <button class="check-btn" onclick="checkTyping()">✓</button>
+      </div>
+      <div class="typing-feedback" id="typingFeedback"></div>
+      <div class="typing-score">
+        <span class="ts right" id="typingRight">✓ 0</span>
+        <span class="ts wrong-s" id="typingWrong">✗ 0</span>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:center;gap:10px;margin-top:8px;">
+      <button class="btn-secondary" onclick="skipTyping()">Skip</button>
+      <button class="btn-primary" onclick="nextTypingWord()">Next Word</button>
+    </div>
+  </div>
+
+  <!-- ===== CHATBOT ===== -->
+  <div class="screen" id="screen-chat">
+    <div class="lesson-header">
+      <button class="back-btn" onclick="showScreen('home')">←</button>
+      <h2>💬 Practice Chat</h2>
+    </div>
+    <div class="chat-container">
+      <div class="chat-header">
+        <div class="bot-avatar">🤖</div>
+        <div>Ayşe — Turkish Tutor</div>
+      </div>
+      <div class="chat-messages" id="chatMessages"></div>
+      <div class="chat-input-row">
+        <input type="text" id="chatInput" placeholder="Say something in Turkish..." />
+        <button onclick="sendChat()">➤</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ACHIEVEMENTS ===== -->
+  <div class="screen" id="screen-achievements">
+    <div class="section-heading">🏆 Achievements</div>
+    <div class="achievements-grid" id="achievementsGrid"></div>
+  </div>
+
+  <!-- ===== BOTTOM NAV ===== -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-screen="home" onclick="showScreen('home')">
+      <span class="nav-icon">🏠</span><span>Home</span>
+    </button>
+    <button class="nav-item" data-screen="practice" onclick="showScreen('practice');initFlashcards()">
+      <span class="nav-icon">🃏</span><span>Cards</span>
+    </button>
+    <button class="nav-item" data-screen="typing" onclick="showScreen('typing');initTyping()">
+      <span class="nav-icon">⌨️</span><span>Type</span>
+    </button>
+    <button class="nav-item" data-screen="chat" onclick="showScreen('chat');initChat()">
+      <span class="nav-icon">💬</span><span>Chat</span>
+    </button>
+    <button class="nav-item" data-screen="achievements" onclick="showScreen('achievements');renderAchievements()">
+      <span class="nav-icon">🏆</span><span>Awards</span>
+    </button>
+  </nav>
+</div>
+
+<!-- Toast notification -->
+<div class="toast" id="toast"></div>
+
+<script>
+/* =================================================================
+   TURKISH LEARNING APP — Full Implementation
+   ================================================================= */
+
+// ===== LESSON DATA =====
+const LEVELS = [
+  {
+    id: 'basics',
+    title: 'Level 1: Basics',
+    subtitle: 'Alphabet & Greetings',
+    icon: '🌱',
+    color: '#e8f5ee',
+    lessons: [
+      {
+        id: 'greetings',
+        title: 'Greetings',
+        words: [
+          { tr: 'Merhaba', en: 'Hello', pron: 'mer-HA-ba' },
+          { tr: 'Günaydın', en: 'Good morning', pron: 'gew-nay-DUN' },
+          { tr: 'İyi akşamlar', en: 'Good evening', pron: 'ee-YEE ak-sham-LAR' },
+          { tr: 'İyi geceler', en: 'Good night', pron: 'ee-YEE ge-je-LER' },
+          { tr: 'Hoş geldiniz', en: 'Welcome', pron: 'hosh gel-dee-NEEZ' },
+          { tr: 'Nasılsınız?', en: 'How are you?', pron: 'na-SUL-suh-nuz' },
+          { tr: 'Teşekkür ederim', en: 'Thank you', pron: 'te-shek-KEWR e-de-REEM' },
+          { tr: 'Rica ederim', en: "You're welcome", pron: 'ree-JA e-de-REEM' },
+          { tr: 'Evet', en: 'Yes', pron: 'e-VET' },
+          { tr: 'Hayır', en: 'No', pron: 'ha-YUR' },
+          { tr: 'Lütfen', en: 'Please', pron: 'lewt-FEN' },
+          { tr: 'Güle güle', en: 'Goodbye', pron: 'gew-LEH gew-LEH' },
+        ]
+      },
+      {
+        id: 'alphabet',
+        title: 'Special Letters',
+        words: [
+          { tr: 'Ç ç', en: '"ch" sound (like "church")', pron: 'che' },
+          { tr: 'Ş ş', en: '"sh" sound (like "ship")', pron: 'she' },
+          { tr: 'Ğ ğ', en: 'Silent / lengthens vowel', pron: 'yoo-moo-SHAK geh' },
+          { tr: 'Ö ö', en: 'Like German "ö" or French "eu"', pron: 'uh (rounded lips)' },
+          { tr: 'Ü ü', en: 'Like German "ü" or French "u"', pron: 'ew (rounded lips)' },
+          { tr: 'I ı', en: 'Undotted I — "uh" sound', pron: 'uh' },
+          { tr: 'İ i', en: 'Dotted İ — "ee" sound', pron: 'ee' },
+        ]
+      }
+    ]
+  },
+  {
+    id: 'common',
+    title: 'Level 2: Common Words',
+    subtitle: 'Food, Numbers & Colors',
+    icon: '🌿',
+    color: '#e3f0fc',
+    lessons: [
+      {
+        id: 'numbers',
+        title: 'Numbers',
+        words: [
+          { tr: 'Bir', en: 'One (1)', pron: 'beer' },
+          { tr: 'İki', en: 'Two (2)', pron: 'ee-KEE' },
+          { tr: 'Üç', en: 'Three (3)', pron: 'ewch' },
+          { tr: 'Dört', en: 'Four (4)', pron: 'durt' },
+          { tr: 'Beş', en: 'Five (5)', pron: 'besh' },
+          { tr: 'Altı', en: 'Six (6)', pron: 'al-TUH' },
+          { tr: 'Yedi', en: 'Seven (7)', pron: 'ye-DEE' },
+          { tr: 'Sekiz', en: 'Eight (8)', pron: 'se-KEEZ' },
+          { tr: 'Dokuz', en: 'Nine (9)', pron: 'do-KOOZ' },
+          { tr: 'On', en: 'Ten (10)', pron: 'on' },
+        ]
+      },
+      {
+        id: 'food',
+        title: 'Food & Drink',
+        words: [
+          { tr: 'Su', en: 'Water', pron: 'soo' },
+          { tr: 'Çay', en: 'Tea', pron: 'chai' },
+          { tr: 'Kahve', en: 'Coffee', pron: 'kah-VEH' },
+          { tr: 'Ekmek', en: 'Bread', pron: 'ek-MEK' },
+          { tr: 'Peynir', en: 'Cheese', pron: 'pay-NEER' },
+          { tr: 'Et', en: 'Meat', pron: 'et' },
+          { tr: 'Balık', en: 'Fish', pron: 'ba-LUK' },
+          { tr: 'Meyve', en: 'Fruit', pron: 'may-VEH' },
+          { tr: 'Sebze', en: 'Vegetable', pron: 'seb-ZEH' },
+          { tr: 'Yemek', en: 'Food / Meal', pron: 'ye-MEK' },
+        ]
+      },
+      {
+        id: 'colors',
+        title: 'Colors',
+        words: [
+          { tr: 'Kırmızı', en: 'Red', pron: 'kur-muh-ZUH' },
+          { tr: 'Mavi', en: 'Blue', pron: 'ma-VEE' },
+          { tr: 'Yeşil', en: 'Green', pron: 'ye-SHEEL' },
+          { tr: 'Sarı', en: 'Yellow', pron: 'sa-RUH' },
+          { tr: 'Beyaz', en: 'White', pron: 'be-YAZ' },
+          { tr: 'Siyah', en: 'Black', pron: 'see-YAH' },
+          { tr: 'Turuncu', en: 'Orange', pron: 'too-roon-JOO' },
+          { tr: 'Mor', en: 'Purple', pron: 'mor' },
+          { tr: 'Pembe', en: 'Pink', pron: 'pem-BEH' },
+          { tr: 'Gri', en: 'Gray', pron: 'gree' },
+        ]
+      }
+    ]
+  },
+  {
+    id: 'sentences',
+    title: 'Level 3: Sentences',
+    subtitle: 'Basic Conversations',
+    icon: '🌳',
+    color: '#fef3c7',
+    lessons: [
+      {
+        id: 'introductions',
+        title: 'Introductions',
+        words: [
+          { tr: 'Benim adım...', en: 'My name is...', pron: 'be-NEEM a-DUM' },
+          { tr: 'Senin adın ne?', en: 'What is your name?', pron: 'se-NEEN a-DUN neh' },
+          { tr: 'Tanıştığıma memnunum', en: 'Nice to meet you', pron: 'ta-nush-tuh-uh-MA mem-NOO-noom' },
+          { tr: 'Nerelisiniz?', en: 'Where are you from?', pron: 'ne-re-lee-see-NEEZ' },
+          { tr: 'Ben Türkiye\'den geliyorum', en: 'I am from Turkey', pron: 'ben tur-kee-YEH-den ge-lee-yo-ROOM' },
+          { tr: 'Kaç yaşındasınız?', en: 'How old are you?', pron: 'kach ya-shun-da-suh-NUZ' },
+        ]
+      },
+      {
+        id: 'daily',
+        title: 'Daily Phrases',
+        words: [
+          { tr: 'Bugün hava çok güzel', en: 'The weather is very nice today', pron: 'boo-GEWN ha-VA chok gew-ZEL' },
+          { tr: 'Bu ne kadar?', en: 'How much is this?', pron: 'boo neh ka-DAR' },
+          { tr: 'Hesap, lütfen', en: 'Check, please', pron: 'heh-SAP lewt-FEN' },
+          { tr: 'Yardım eder misiniz?', en: 'Can you help me?', pron: 'yar-DUM e-DER mee-see-NEEZ' },
+          { tr: 'Anlıyorum', en: 'I understand', pron: 'an-luh-yo-ROOM' },
+          { tr: 'Anlamıyorum', en: "I don't understand", pron: 'an-la-muh-yo-ROOM' },
+          { tr: 'Türkçe öğreniyorum', en: 'I am learning Turkish', pron: 'turk-CHEH uh-re-nee-yo-ROOM' },
+          { tr: 'Afiyet olsun', en: 'Bon appétit / Enjoy your meal', pron: 'a-fee-YET ol-SOON' },
+        ]
+      },
+      {
+        id: 'directions',
+        title: 'Directions & Places',
+        words: [
+          { tr: '...nerede?', en: 'Where is...?', pron: 'ne-RE-deh' },
+          { tr: 'Sağa dönün', en: 'Turn right', pron: 'sa-AH duh-NEWN' },
+          { tr: 'Sola dönün', en: 'Turn left', pron: 'so-LA duh-NEWN' },
+          { tr: 'Düz gidin', en: 'Go straight', pron: 'dewz gee-DEEN' },
+          { tr: 'Otobüs durağı', en: 'Bus stop', pron: 'o-to-BEWS doo-ra-UH' },
+          { tr: 'Havaalanı', en: 'Airport', pron: 'ha-va-a-la-NUH' },
+          { tr: 'Hastane', en: 'Hospital', pron: 'has-ta-NEH' },
+          { tr: 'Restoran', en: 'Restaurant', pron: 'res-to-RAN' },
+        ]
+      }
+    ]
+  }
+];
+
+// ===== ACHIEVEMENTS DEFINITIONS =====
+const ACHIEVEMENTS = [
+  { id: 'first_lesson', title: 'First Steps', desc: 'Complete your first lesson', icon: '🎯', condition: s => s.lessonsCompleted >= 1 },
+  { id: 'five_lessons', title: 'Dedicated Learner', desc: 'Complete 5 lessons', icon: '📖', condition: s => s.lessonsCompleted >= 5 },
+  { id: 'all_lessons', title: 'Scholar', desc: 'Complete all lessons', icon: '🎓', condition: s => s.lessonsCompleted >= getTotalLessons() },
+  { id: 'first_quiz', title: 'Quiz Taker', desc: 'Complete your first quiz', icon: '✏️', condition: s => s.quizzesCompleted >= 1 },
+  { id: 'perfect_quiz', title: 'Perfect Score', desc: 'Get 100% on a quiz', icon: '💯', condition: s => s.perfectQuizzes >= 1 },
+  { id: 'streak_3', title: 'On Fire', desc: 'Reach a 3-day streak', icon: '🔥', condition: s => s.streak >= 3 },
+  { id: 'streak_7', title: 'Week Warrior', desc: 'Reach a 7-day streak', icon: '⚡', condition: s => s.streak >= 7 },
+  { id: 'xp_100', title: 'Rising Star', desc: 'Earn 100 XP', icon: '⭐', condition: s => s.xp >= 100 },
+  { id: 'xp_500', title: 'Superstar', desc: 'Earn 500 XP', icon: '🌟', condition: s => s.xp >= 500 },
+  { id: 'typing_10', title: 'Speed Typist', desc: 'Get 10 correct in typing practice', icon: '⌨️', condition: s => s.typingCorrect >= 10 },
+  { id: 'flashcards_20', title: 'Card Master', desc: 'Review 20 flashcards', icon: '🃏', condition: s => s.flashcardsReviewed >= 20 },
+  { id: 'chatbot', title: 'Conversationalist', desc: 'Send 10 messages in practice chat', icon: '💬', condition: s => s.chatMessages >= 10 },
+];
+
+// ===== CHATBOT RESPONSES =====
+const CHAT_RESPONSES = [
+  { triggers: ['merhaba', 'selam', 'hello', 'hi'], reply: 'Merhaba! Nasılsın? 😊 (Hello! How are you?)' },
+  { triggers: ['nasılsın', 'nasılsınız', 'how are you'], reply: 'Ben iyiyim, teşekkür ederim! Sen nasılsın? (I\'m fine, thank you! How are you?)' },
+  { triggers: ['iyiyim', 'good', 'fine', 'iyi'], reply: 'Harika! Ne yapmak istiyorsun? (Great! What do you want to do?)' },
+  { triggers: ['adım', 'name', 'benim'], reply: 'Tanıştığıma memnunum! Ben Ayşe. (Nice to meet you! I\'m Ayşe.)' },
+  { triggers: ['teşekkür', 'thanks', 'thank'], reply: 'Rica ederim! 😊 (You\'re welcome!)' },
+  { triggers: ['güle güle', 'bye', 'goodbye', 'hoşça kal'], reply: 'Güle güle! Tekrar görüşmek üzere! 👋 (Goodbye! See you again!)' },
+  { triggers: ['ne', 'what', 'nedir'], reply: 'Sorunuz çok iyi! Türkçe pratik yapmaya devam edelim. (Great question! Let\'s keep practicing Turkish.)' },
+  { triggers: ['evet', 'yes'], reply: 'Güzel! Devam edelim! (Nice! Let\'s continue!)' },
+  { triggers: ['hayır', 'no'], reply: 'Tamam, başka bir şey deneyelim! (Okay, let\'s try something else!)' },
+  { triggers: ['türkçe', 'turkish'], reply: 'Türkçe çok güzel bir dil! Öğrenmeye devam et! 🇹🇷 (Turkish is a beautiful language! Keep learning!)' },
+  { triggers: ['yardım', 'help'], reply: 'Tabii ki! Sana nasıl yardım edebilirim? (Of course! How can I help you?)' },
+  { triggers: ['öğren', 'learn'], reply: 'Harika bir tutum! Her gün biraz pratik yap. 📚 (Great attitude! Practice a little every day.)' },
+  { triggers: ['su', 'water', 'çay', 'tea', 'kahve', 'coffee'], reply: 'Bir fincan Türk çayı ister misiniz? 🍵 (Would you like a cup of Turkish tea?)' },
+  { triggers: ['günaydın', 'good morning'], reply: 'Günaydın! Bugün ne öğrenmek istiyorsun? ☀️ (Good morning! What do you want to learn today?)' },
+];
+
+// ===== STATE MANAGEMENT =====
+let state = loadState();
+
+function defaultState() {
+  return {
+    xp: 0,
+    streak: 0,
+    lastLoginDate: null,
+    lessonsCompleted: 0,
+    quizzesCompleted: 0,
+    perfectQuizzes: 0,
+    typingCorrect: 0,
+    flashcardsReviewed: 0,
+    chatMessages: 0,
+    completedLessons: [],
+    completedQuizzes: [],
+    achievements: [],
+    darkMode: false,
+  };
+}
+
+function loadState() {
+  try {
+    const saved = localStorage.getItem('turkishApp');
+    if (saved) return { ...defaultState(), ...JSON.parse(saved) };
+  } catch(e) {}
+  return defaultState();
+}
+
+function saveState() {
+  try { localStorage.setItem('turkishApp', JSON.stringify(state)); } catch(e) {}
+}
+
+function getTotalLessons() {
+  return LEVELS.reduce((sum, lv) => sum + lv.lessons.length, 0);
+}
+
+function getAllWords() {
+  const words = [];
+  LEVELS.forEach(lv => lv.lessons.forEach(ls => {
+    ls.words.forEach(w => { if (!w.en.includes('sound') && !w.en.includes('Silent')) words.push(w); });
+  }));
+  return words;
+}
+
+// ===== STREAK SYSTEM =====
+function updateStreak() {
+  const today = new Date().toDateString();
+  if (state.lastLoginDate === today) return;
+
+  const yesterday = new Date();
+  yesterday.setDate(yesterday.getDate() - 1);
+  if (state.lastLoginDate === yesterday.toDateString()) {
+    state.streak++;
+  } else if (state.lastLoginDate !== today) {
+    state.streak = 1;
+  }
+  state.lastLoginDate = today;
+  saveState();
+}
+
+// ===== THEME =====
+function toggleTheme() {
+  state.darkMode = !state.darkMode;
+  applyTheme();
+  saveState();
+}
+
+function applyTheme() {
+  document.documentElement.setAttribute('data-theme', state.darkMode ? 'dark' : '');
+  document.getElementById('themeBtn').textContent = state.darkMode ? '☀️' : '🌙';
+}
+
+// ===== NAVIGATION =====
+function showScreen(name) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-' + name).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n => {
+    n.classList.toggle('active', n.dataset.screen === name);
+  });
+  if (name === 'home') renderHome();
+}
+
+// ===== RENDER HOME =====
+function renderHome() {
+  updateStreak();
+
+  // Stats
+  document.getElementById('streakNum').textContent = state.streak;
+  document.getElementById('xpNum').textContent = state.xp;
+  document.getElementById('streakDays').textContent = state.streak + ' Day Streak';
+
+  // Progress ring
+  const total = getTotalLessons();
+  const done = state.completedLessons.length;
+  const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+  const circ = 2 * Math.PI * 52;
+  const offset = circ - (pct / 100) * circ;
+  document.getElementById('progressRing').style.strokeDashoffset = offset;
+  document.getElementById('progressPct').textContent = pct + '%';
+
+  // Level cards
+  const container = document.getElementById('levelCards');
+  container.innerHTML = '';
+  let prevLevelDone = true;
+
+  LEVELS.forEach((level, li) => {
+    const lessonsDone = level.lessons.filter(l => state.completedLessons.includes(l.id)).length;
+    const allDone = lessonsDone === level.lessons.length;
+    const locked = !prevLevelDone && li > 0;
+
+    level.lessons.forEach((lesson, lsi) => {
+      const isCompleted = state.completedLessons.includes(lesson.id);
+      const isLocked = locked && !isCompleted;
+      const card = document.createElement('div');
+      card.className = 'level-card' + (isCompleted ? ' completed' : '') + (isLocked ? ' locked' : '');
+      card.innerHTML = `
+        <div class="level-icon" style="background:${level.color}">${level.icon}</div>
+        <div class="level-info">
+          <h3>${lesson.title}</h3>
+          <p>${level.subtitle} • ${lesson.words.length} words</p>
+          <div class="level-progress"><div class="fill" style="width:${isCompleted ? 100 : 0}%"></div></div>
+        </div>
+        ${isCompleted ? '<span class="check">✅</span>' : ''}
+      `;
+      if (!isLocked) {
+        card.onclick = () => startLesson(level.id, lesson.id);
+      }
+      container.appendChild(card);
+    });
+
+    if (!allDone) prevLevelDone = false;
+  });
+}
+
+// ===== XP & REWARDS =====
+function addXP(amount) {
+  state.xp += amount;
+  document.getElementById('xpNum').textContent = state.xp;
+  saveState();
+  showToast(`+${amount} XP ⭐`);
+  checkAchievements();
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ===== TEXT TO SPEECH =====
+// Cache the best Turkish voice once voices load
+let cachedTurkishVoice = null;
+let voicesReady = false;
+
+function findTurkishVoice() {
+  const voices = window.speechSynthesis.getVoices();
+  if (!voices.length) return null;
+
+  // Priority 1: Exact 'tr-TR' match
+  let best = voices.find(v => v.lang === 'tr-TR');
+  // Priority 2: Any voice starting with 'tr'
+  if (!best) best = voices.find(v => v.lang.startsWith('tr'));
+  // Priority 3: Voice with "Turkish" or "Türk" in the name
+  if (!best) best = voices.find(v => /turk|türk/i.test(v.name));
+
+  if (best) {
+    cachedTurkishVoice = best;
+    voicesReady = true;
+    console.log('Turkish voice found:', best.name, best.lang);
+  } else {
+    console.warn('No Turkish voice available — pronunciation will use lang hint only');
+    voicesReady = true;
+  }
+  return best;
+}
+
+function speak(text) {
+  if (!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+
+  const doSpeak = () => {
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'tr-TR';
+    u.rate = 0.82;
+    u.pitch = 1;
+
+    // If we haven't found a voice yet, try now
+    if (!cachedTurkishVoice && !voicesReady) findTurkishVoice();
+    // Force-set the Turkish voice so the browser doesn't pick English
+    if (cachedTurkishVoice) {
+      u.voice = cachedTurkishVoice;
+    }
+    window.speechSynthesis.speak(u);
+  };
+
+  // Voices may not be loaded yet — wait briefly if needed
+  if (!voicesReady && window.speechSynthesis.getVoices().length === 0) {
+    // Force a small delay for voices to populate
+    setTimeout(() => {
+      findTurkishVoice();
+      doSpeak();
+    }, 150);
+  } else {
+    doSpeak();
+  }
+}
+
+// Eagerly load voices as soon as they're available
+if ('speechSynthesis' in window) {
+  // Some browsers fire this event, some don't
+  window.speechSynthesis.onvoiceschanged = () => findTurkishVoice();
+  // Also try immediately (works in Firefox)
+  findTurkishVoice();
+  // And retry after a short delay (Chrome sometimes needs this)
+  setTimeout(() => { if (!voicesReady) findTurkishVoice(); }, 500);
+  setTimeout(() => { if (!voicesReady) findTurkishVoice(); }, 1500);
+}
+
+// ===== SOUND EFFECTS =====
+function playSound(type) {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+
+    if (type === 'correct') {
+      osc.frequency.setValueAtTime(523, ctx.currentTime);
+      osc.frequency.setValueAtTime(659, ctx.currentTime + 0.1);
+      osc.frequency.setValueAtTime(784, ctx.currentTime + 0.2);
+      gain.gain.setValueAtTime(0.15, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.4);
+      osc.start(ctx.currentTime);
+      osc.stop(ctx.currentTime + 0.4);
+    } else if (type === 'wrong') {
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(200, ctx.currentTime);
+      osc.frequency.setValueAtTime(150, ctx.currentTime + 0.15);
+      gain.gain.setValueAtTime(0.1, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.3);
+      osc.start(ctx.currentTime);
+      osc.stop(ctx.currentTime + 0.3);
+    } else if (type === 'complete') {
+      osc.frequency.setValueAtTime(523, ctx.currentTime);
+      osc.frequency.setValueAtTime(659, ctx.currentTime + 0.15);
+      osc.frequency.setValueAtTime(784, ctx.currentTime + 0.3);
+      osc.frequency.setValueAtTime(1047, ctx.currentTime + 0.45);
+      gain.gain.setValueAtTime(0.15, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.7);
+      osc.start(ctx.currentTime);
+      osc.stop(ctx.currentTime + 0.7);
+    }
+  } catch(e) {}
+}
+
+// ===== CONFETTI =====
+function launchConfetti() {
+  const container = document.createElement('div');
+  container.className = 'confetti-container';
+  document.body.appendChild(container);
+  const colors = ['#2d9f5b', '#3a8fd4', '#f59e0b', '#ef4444', '#8b5cf6', '#ec4899', '#10b981'];
+  for (let i = 0; i < 60; i++) {
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.style.left = Math.random() * 100 + '%';
+    piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+    piece.style.width = (Math.random() * 8 + 6) + 'px';
+    piece.style.height = (Math.random() * 8 + 6) + 'px';
+    piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+    piece.style.animationDelay = (Math.random() * 1.5) + 's';
+    piece.style.animationDuration = (Math.random() * 2 + 2) + 's';
+    container.appendChild(piece);
+  }
+  setTimeout(() => container.remove(), 4000);
+}
+
+// ===== LESSON SYSTEM =====
+let currentLesson = null;
+let currentWordIndex = 0;
+
+function findLesson(levelId, lessonId) {
+  for (const lv of LEVELS) {
+    if (lv.id === levelId) {
+      for (const ls of lv.lessons) {
+        if (ls.id === lessonId) return { level: lv, lesson: ls };
+      }
+    }
+  }
+  return null;
+}
+
+function startLesson(levelId, lessonId) {
+  const found = findLesson(levelId, lessonId);
+  if (!found) return;
+  currentLesson = found;
+  currentWordIndex = 0;
+  document.getElementById('lessonTitle').textContent = found.lesson.title;
+  renderWord();
+  showScreen('lesson');
+}
+
+function renderWord() {
+  const words = currentLesson.lesson.words;
+  const w = words[currentWordIndex];
+  const area = document.getElementById('wordCardArea');
+  const pct = ((currentWordIndex + 1) / words.length) * 100;
+  document.getElementById('lessonProgressFill').style.width = pct + '%';
+
+  area.innerHTML = `
+    <div class="word-card">
+      <div class="turkish">${w.tr}</div>
+      <div class="pronunciation">[${w.pron}]</div>
+      <div class="english">${w.en}</div>
+      <button class="speak-btn" onclick="speak('${w.tr.replace(/'/g, "\\'")}')">🔊</button>
+    </div>
+  `;
+
+  document.getElementById('prevWordBtn').style.visibility = currentWordIndex > 0 ? 'visible' : 'hidden';
+  const isLast = currentWordIndex >= words.length - 1;
+  document.getElementById('nextWordBtn').textContent = isLast ? 'Take Quiz →' : 'Next →';
+}
+
+function nextWord() {
+  const words = currentLesson.lesson.words;
+  if (currentWordIndex < words.length - 1) {
+    currentWordIndex++;
+    renderWord();
+  } else {
+    // Lesson complete — go to quiz
+    if (!state.completedLessons.includes(currentLesson.lesson.id)) {
+      state.completedLessons.push(currentLesson.lesson.id);
+      state.lessonsCompleted = state.completedLessons.length;
+      saveState();
+      addXP(15);
+    }
+    startQuiz();
+  }
+}
+
+function prevWord() {
+  if (currentWordIndex > 0) {
+    currentWordIndex--;
+    renderWord();
+  }
+}
+
+function continueLesson() {
+  // Find the first incomplete lesson
+  for (const lv of LEVELS) {
+    for (const ls of lv.lessons) {
+      if (!state.completedLessons.includes(ls.id)) {
+        startLesson(lv.id, ls.id);
+        return;
+      }
+    }
+  }
+  // All done — start first lesson again
+  startLesson(LEVELS[0].id, LEVELS[0].lessons[0].id);
+}
+
+// ===== QUIZ SYSTEM =====
+let quizQuestions = [];
+let quizIndex = 0;
+let quizScore = 0;
+let quizAnswered = false;
+
+function startQuiz() {
+  const words = currentLesson.lesson.words.filter(w => !w.en.includes('sound') && !w.en.includes('Silent'));
+  if (words.length < 4) {
+    showToast('Not enough words for a quiz');
+    showScreen('home');
+    return;
+  }
+  quizQuestions = generateQuizQuestions(words, Math.min(words.length, 8));
+  quizIndex = 0;
+  quizScore = 0;
+  renderQuiz();
+  showScreen('quiz');
+}
+
+function generateQuizQuestions(words, count) {
+  const allWords = getAllWords();
+  const shuffled = [...words].sort(() => Math.random() - 0.5).slice(0, count);
+  return shuffled.map(w => {
+    const wrongOptions = allWords
+      .filter(aw => aw.en !== w.en)
+      .sort(() => Math.random() - 0.5)
+      .slice(0, 3)
+      .map(aw => aw.en);
+    const options = [w.en, ...wrongOptions].sort(() => Math.random() - 0.5);
+    // Randomly decide question direction
+    const isTrToEn = Math.random() > 0.3;
+    return isTrToEn
+      ? { question: 'What does this mean?', prompt: w.tr, answer: w.en, options }
+      : {
+          question: 'How do you say this in Turkish?',
+          prompt: w.en,
+          answer: w.tr,
+          options: [w.tr, ...allWords.filter(aw => aw.tr !== w.tr).sort(() => Math.random() - 0.5).slice(0, 3).map(aw => aw.tr)].sort(() => Math.random() - 0.5)
+        };
+  });
+}
+
+function renderQuiz() {
+  const area = document.getElementById('quizArea');
+  if (quizIndex >= quizQuestions.length) {
+    // Quiz complete
+    const pct = Math.round((quizScore / quizQuestions.length) * 100);
+    const xpEarned = quizScore * 10;
+    state.quizzesCompleted++;
+    if (pct === 100) state.perfectQuizzes++;
+    saveState();
+    addXP(xpEarned);
+
+    if (pct >= 80) { launchConfetti(); playSound('complete'); }
+
+    area.innerHTML = `
+      <div class="quiz-result">
+        <div class="score-circle">${pct}%</div>
+        <h2>${pct === 100 ? 'Perfect! 🎉' : pct >= 70 ? 'Great job! 👏' : 'Keep practicing! 💪'}</h2>
+        <p>You got ${quizScore} out of ${quizQuestions.length} correct</p>
+        <div class="xp-earned">+${xpEarned} XP ⭐</div><br>
+        <button class="btn-primary" onclick="showScreen('home')">Continue</button>
+      </div>
+    `;
+    document.getElementById('quizProgressFill').style.width = '100%';
+    checkAchievements();
+    return;
+  }
+
+  const q = quizQuestions[quizIndex];
+  const pct = ((quizIndex) / quizQuestions.length) * 100;
+  document.getElementById('quizProgressFill').style.width = pct + '%';
+  quizAnswered = false;
+  const letters = ['A', 'B', 'C', 'D'];
+
+  area.innerHTML = `
+    <div class="quiz-card">
+      <div class="question-num">Question ${quizIndex + 1} of ${quizQuestions.length}</div>
+      <div class="question">${q.question}</div>
+      <div class="question-sub">${q.prompt}</div>
+      <div class="quiz-options">
+        ${q.options.map((o, i) => `
+          <button class="quiz-option" onclick="answerQuiz(this, '${o.replace(/'/g, "\\'")}', '${q.answer.replace(/'/g, "\\'")}')">
+            <span class="option-letter">${letters[i]}</span>
+            <span>${o}</span>
+          </button>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function answerQuiz(btn, selected, correct) {
+  if (quizAnswered) return;
+  quizAnswered = true;
+
+  const isCorrect = selected === correct;
+  if (isCorrect) {
+    quizScore++;
+    btn.classList.add('correct');
+    playSound('correct');
+  } else {
+    btn.classList.add('wrong');
+    playSound('wrong');
+    // Highlight correct answer
+    document.querySelectorAll('.quiz-option').forEach(opt => {
+      if (opt.querySelector('span:last-child').textContent === correct) {
+        opt.classList.add('correct');
+      }
+    });
+  }
+
+  setTimeout(() => { quizIndex++; renderQuiz(); }, 1200);
+}
+
+// ===== FLASHCARDS =====
+let flashcardWords = [];
+let flashcardIndex = 0;
+
+function initFlashcards() {
+  flashcardWords = getAllWords().sort(() => Math.random() - 0.5).slice(0, 10);
+  flashcardIndex = 0;
+  renderFlashcard();
+}
+
+function renderFlashcard() {
+  if (flashcardWords.length === 0) return;
+  const w = flashcardWords[flashcardIndex];
+  document.getElementById('fcFrontWord').textContent = w.tr;
+  document.getElementById('fcBackWord').textContent = w.en;
+  document.getElementById('flashcard').classList.remove('flipped');
+  document.getElementById('flashcardCounter').textContent = `${flashcardIndex + 1} / ${flashcardWords.length}`;
+}
+
+function flipCard() {
+  document.getElementById('flashcard').classList.toggle('flipped');
+}
+
+function nextFlashcard() {
+  state.flashcardsReviewed++;
+  saveState();
+  if (flashcardIndex < flashcardWords.length - 1) {
+    flashcardIndex++;
+  } else {
+    flashcardIndex = 0;
+    flashcardWords = getAllWords().sort(() => Math.random() - 0.5).slice(0, 10);
+    showToast('Cards reshuffled! 🔄');
+  }
+  renderFlashcard();
+  checkAchievements();
+}
+
+function prevFlashcard() {
+  if (flashcardIndex > 0) {
+    flashcardIndex--;
+    renderFlashcard();
+  }
+}
+
+// ===== TYPING PRACTICE =====
+let typingWords = [];
+let typingIndex = 0;
+let typingCorrectCount = 0;
+let typingWrongCount = 0;
+
+function initTyping() {
+  typingWords = getAllWords().sort(() => Math.random() - 0.5);
+  typingIndex = 0;
+  typingCorrectCount = 0;
+  typingWrongCount = 0;
+  renderTypingWord();
+}
+
+function renderTypingWord() {
+  if (typingWords.length === 0) return;
+  const w = typingWords[typingIndex % typingWords.length];
+  document.getElementById('typingWord').textContent = w.tr;
+  document.getElementById('typingPron').textContent = `[${w.pron}]`;
+  document.getElementById('typingInput').value = '';
+  document.getElementById('typingInput').className = '';
+  document.getElementById('typingFeedback').textContent = '';
+  document.getElementById('typingRight').textContent = `✓ ${typingCorrectCount}`;
+  document.getElementById('typingWrong').textContent = `✗ ${typingWrongCount}`;
+  document.getElementById('typingInput').focus();
+}
+
+function checkTyping() {
+  const input = document.getElementById('typingInput');
+  const w = typingWords[typingIndex % typingWords.length];
+  const userAnswer = input.value.trim().toLowerCase();
+  const correct = w.en.toLowerCase();
+
+  if (!userAnswer) return;
+
+  const fb = document.getElementById('typingFeedback');
+  if (userAnswer === correct) {
+    input.classList.add('correct');
+    fb.textContent = '✅ Correct! Harika!';
+    fb.style.color = 'var(--success)';
+    typingCorrectCount++;
+    state.typingCorrect++;
+    playSound('correct');
+    addXP(5);
+  } else {
+    input.classList.add('wrong');
+    fb.textContent = `❌ The answer was: ${w.en}`;
+    fb.style.color = 'var(--danger)';
+    typingWrongCount++;
+    playSound('wrong');
+  }
+  saveState();
+  document.getElementById('typingRight').textContent = `✓ ${typingCorrectCount}`;
+  document.getElementById('typingWrong').textContent = `✗ ${typingWrongCount}`;
+  checkAchievements();
+}
+
+function nextTypingWord() {
+  typingIndex++;
+  if (typingIndex >= typingWords.length) {
+    typingWords = getAllWords().sort(() => Math.random() - 0.5);
+    typingIndex = 0;
+  }
+  renderTypingWord();
+}
+
+function skipTyping() {
+  const w = typingWords[typingIndex % typingWords.length];
+  document.getElementById('typingFeedback').textContent = `Skipped — answer was: ${w.en}`;
+  document.getElementById('typingFeedback').style.color = 'var(--text-muted)';
+  setTimeout(nextTypingWord, 1500);
+}
+
+// Enter key for typing
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && document.getElementById('screen-typing').classList.contains('active')) {
+    const fb = document.getElementById('typingFeedback').textContent;
+    if (fb.includes('Correct') || fb.includes('answer was')) nextTypingWord();
+    else checkTyping();
+  }
+});
+
+// ===== CHATBOT =====
+let chatInitialized = false;
+
+function initChat() {
+  if (chatInitialized) return;
+  chatInitialized = true;
+  const msgs = document.getElementById('chatMessages');
+  msgs.innerHTML = '';
+  addChatMsg('bot', 'Merhaba! Ben Ayşe, senin Türkçe öğretmenin. 🇹🇷\n(Hello! I\'m Ayşe, your Turkish teacher.)\n\nTry saying "Merhaba" to start!');
+}
+
+function addChatMsg(who, text) {
+  const msgs = document.getElementById('chatMessages');
+  const div = document.createElement('div');
+  div.className = 'chat-msg ' + who;
+  div.textContent = text;
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function sendChat() {
+  const input = document.getElementById('chatInput');
+  const text = input.value.trim();
+  if (!text) return;
+
+  addChatMsg('user', text);
+  input.value = '';
+  state.chatMessages++;
+  saveState();
+
+  // Find best response
+  const lower = text.toLowerCase();
+  let reply = null;
+  for (const r of CHAT_RESPONSES) {
+    if (r.triggers.some(t => lower.includes(t))) {
+      reply = r.reply;
+      break;
+    }
+  }
+
+  if (!reply) {
+    const fallbacks = [
+      'İlginç! Türkçe pratik yapmaya devam et! (Interesting! Keep practicing Turkish!)',
+      'Çok güzel! Harika gidiyorsun! 🌟 (Very nice! You\'re doing great!)',
+      'Anladım. Başka bir şey sormak ister misin? (I see. Would you like to ask something else?)',
+      'Devam et! Her gün biraz daha öğren. 📚 (Keep going! Learn a little more every day.)',
+      'Türkçe öğrenmek harika bir hedef! 🎯 (Learning Turkish is a wonderful goal!)',
+    ];
+    reply = fallbacks[Math.floor(Math.random() * fallbacks.length)];
+  }
+
+  setTimeout(() => {
+    addChatMsg('bot', reply);
+    addXP(2);
+    checkAchievements();
+  }, 600 + Math.random() * 800);
+}
+
+// Enter key for chat
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && document.getElementById('screen-chat').classList.contains('active')) {
+    sendChat();
+  }
+});
+
+// ===== ACHIEVEMENTS =====
+function checkAchievements() {
+  let newAchievement = false;
+  ACHIEVEMENTS.forEach(ach => {
+    if (!state.achievements.includes(ach.id) && ach.condition(state)) {
+      state.achievements.push(ach.id);
+      newAchievement = true;
+      showToast(`🏆 Achievement: ${ach.title}!`);
+    }
+  });
+  if (newAchievement) saveState();
+}
+
+function renderAchievements() {
+  const grid = document.getElementById('achievementsGrid');
+  grid.innerHTML = ACHIEVEMENTS.map(ach => {
+    const unlocked = state.achievements.includes(ach.id);
+    return `
+      <div class="achievement ${unlocked ? 'unlocked' : 'locked'}">
+        <div class="ach-icon">${ach.icon}</div>
+        <div class="ach-info">
+          <h4>${ach.title}</h4>
+          <p>${ach.desc}</p>
+        </div>
+        ${unlocked ? '<span style="font-size:1.2rem">✅</span>' : '<span style="font-size:1rem;color:var(--text-muted)">🔒</span>'}
+      </div>
+    `;
+  }).join('');
+}
+
+// ===== INIT =====
+function init() {
+  applyTheme();
+  updateStreak();
+  renderHome();
+  checkAchievements();
+}
+
+init();
+</script>
+</body>
+</html>
