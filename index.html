@@ -802,6 +802,186 @@ body::before {
   display: flex; align-items: center; gap: 8px;
 }
 
+/* ========== ALPHABET GRID ========== */
+.alphabet-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+  gap: 10px;
+  margin-bottom: 24px;
+}
+.alpha-tile {
+  aspect-ratio: 1;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  background: var(--bg-card);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all var(--transition);
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.alpha-tile:hover { border-color: var(--primary); transform: translateY(-3px); box-shadow: var(--shadow); }
+.alpha-tile:active { transform: scale(0.93); }
+.alpha-tile.speaking { border-color: var(--primary); background: var(--primary-light); }
+.alpha-tile .letter {
+  font-family: var(--font-display);
+  font-size: 1.6rem; font-weight: 800;
+  color: var(--primary);
+  line-height: 1;
+}
+.alpha-tile .letter-lower {
+  font-size: 1rem; font-weight: 700;
+  color: var(--text-secondary);
+  margin-top: 1px;
+}
+.alpha-tile .letter-sound {
+  font-size: 0.6rem; font-weight: 600;
+  color: var(--text-muted);
+  margin-top: 3px;
+  text-align: center;
+  line-height: 1.1;
+}
+.alpha-tile .ripple {
+  position: absolute; border-radius: 50%;
+  background: rgba(45, 159, 91, 0.25);
+  transform: scale(0);
+  animation: rippleAnim 0.5s ease-out;
+  pointer-events: none;
+}
+@keyframes rippleAnim {
+  to { transform: scale(3); opacity: 0; }
+}
+.alpha-special-note {
+  background: var(--accent-light);
+  border: 2px solid var(--accent);
+  border-radius: var(--radius-sm);
+  padding: 14px 18px;
+  margin-bottom: 20px;
+  font-size: 0.85rem;
+  color: var(--text);
+  line-height: 1.5;
+}
+.alpha-special-note strong { color: var(--accent); }
+
+/* ========== GRAMMAR SECTION ========== */
+.grammar-topics { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
+.grammar-topic-card {
+  background: var(--bg-card);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: all var(--transition);
+}
+.grammar-topic-card.open { border-color: var(--secondary); }
+.grammar-topic-header {
+  padding: 16px 18px;
+  display: flex; align-items: center; gap: 12px;
+  cursor: pointer;
+  transition: all var(--transition);
+  user-select: none;
+}
+.grammar-topic-header:hover { background: var(--primary-light); }
+.grammar-topic-header .gt-icon {
+  width: 40px; height: 40px;
+  border-radius: 10px;
+  background: var(--secondary-light);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; flex-shrink: 0;
+}
+.grammar-topic-header .gt-info { flex: 1; }
+.grammar-topic-header .gt-info h3 { font-size: 0.95rem; font-weight: 700; }
+.grammar-topic-header .gt-info p { font-size: 0.78rem; color: var(--text-muted); }
+.grammar-topic-header .gt-arrow {
+  font-size: 1rem; color: var(--text-muted);
+  transition: transform var(--transition);
+}
+.grammar-topic-card.open .gt-arrow { transform: rotate(180deg); }
+.grammar-topic-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.3s ease;
+}
+.grammar-topic-card.open .grammar-topic-body {
+  max-height: 2000px;
+  padding: 0 18px 18px;
+}
+.grammar-rule {
+  background: var(--bg);
+  border-radius: var(--radius-xs);
+  padding: 14px;
+  margin-bottom: 10px;
+}
+.grammar-rule h4 {
+  font-size: 0.9rem; font-weight: 700;
+  color: var(--secondary);
+  margin-bottom: 6px;
+}
+.grammar-rule p {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  margin-bottom: 6px;
+}
+.grammar-example {
+  display: flex; gap: 8px; align-items: baseline;
+  margin-top: 6px;
+  padding: 8px 12px;
+  background: var(--bg-card);
+  border-left: 3px solid var(--secondary);
+  border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
+}
+.grammar-example .ge-tr {
+  font-weight: 800; color: var(--primary);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+}
+.grammar-example .ge-en {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+.grammar-example .ge-speak {
+  width: 26px; height: 26px;
+  border: none; border-radius: 50%;
+  background: var(--primary-light);
+  color: var(--primary);
+  font-size: 0.75rem;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  transition: all var(--transition);
+}
+.grammar-example .ge-speak:hover { background: var(--primary); color: white; }
+.grammar-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  margin-top: 8px;
+}
+.grammar-table th {
+  background: var(--secondary-light);
+  color: var(--secondary);
+  padding: 8px 10px;
+  text-align: left;
+  font-weight: 700;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.grammar-table td {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+.grammar-table tr:last-child td { border-bottom: none; }
+.grammar-table .gt-highlight {
+  font-weight: 700;
+  color: var(--primary);
+  font-family: var(--font-display);
+}
+
 /* ========== RESPONSIVE ========== */
 @media (max-width: 480px) {
   .hero h1 { font-size: 1.7rem; }
@@ -810,6 +990,10 @@ body::before {
   .nav-stats { gap: 8px; }
   .stat-badge { font-size: 0.75rem; padding: 3px 8px; }
   .screen { padding: 14px; }
+  .alphabet-grid { grid-template-columns: repeat(auto-fill, minmax(60px, 1fr)); gap: 8px; }
+  .alpha-tile .letter { font-size: 1.3rem; }
+  .bottom-nav .nav-item { padding: 6px 8px; font-size: 0.6rem; }
+  .bottom-nav .nav-icon { font-size: 1.15rem; }
 }
 </style>
 </head>
@@ -961,6 +1145,27 @@ body::before {
     </div>
   </div>
 
+  <!-- ===== ALPHABET SCREEN ===== -->
+  <div class="screen" id="screen-alphabet">
+    <div class="lesson-header">
+      <button class="back-btn" onclick="showScreen('home')">←</button>
+      <h2>🔤 Turkish Alphabet</h2>
+    </div>
+    <div class="alpha-special-note">
+      <strong>29 letters</strong> — Turkish uses the Latin alphabet with 6 extra letters (<strong>Ç, Ğ, I, İ, Ö, Ş, Ü</strong>) and drops <strong>Q, W, X</strong>. Tap any letter to hear it!
+    </div>
+    <div class="alphabet-grid" id="alphabetGrid"></div>
+  </div>
+
+  <!-- ===== GRAMMAR SCREEN ===== -->
+  <div class="screen" id="screen-grammar">
+    <div class="lesson-header">
+      <button class="back-btn" onclick="showScreen('home')">←</button>
+      <h2>📐 Grammar</h2>
+    </div>
+    <div class="grammar-topics" id="grammarTopics"></div>
+  </div>
+
   <!-- ===== ACHIEVEMENTS ===== -->
   <div class="screen" id="screen-achievements">
     <div class="section-heading">🏆 Achievements</div>
@@ -971,6 +1176,12 @@ body::before {
   <nav class="bottom-nav">
     <button class="nav-item active" data-screen="home" onclick="showScreen('home')">
       <span class="nav-icon">🏠</span><span>Home</span>
+    </button>
+    <button class="nav-item" data-screen="alphabet" onclick="showScreen('alphabet');renderAlphabet()">
+      <span class="nav-icon">🔤</span><span>ABC</span>
+    </button>
+    <button class="nav-item" data-screen="grammar" onclick="showScreen('grammar');renderGrammar()">
+      <span class="nav-icon">📐</span><span>Grammar</span>
     </button>
     <button class="nav-item" data-screen="practice" onclick="showScreen('practice');initFlashcards()">
       <span class="nav-icon">🃏</span><span>Cards</span>
@@ -1331,9 +1542,11 @@ function showToast(msg) {
 }
 
 // ===== TEXT TO SPEECH =====
-// Cache the best Turkish voice once voices load
+// Strategy: Try to find a native Turkish voice first.
+// If none exists, use Google Translate TTS (always speaks real Turkish).
 let cachedTurkishVoice = null;
 let voicesReady = false;
+let hasTurkishVoice = false;
 
 function findTurkishVoice() {
   const voices = window.speechSynthesis.getVoices();
@@ -1346,55 +1559,80 @@ function findTurkishVoice() {
   // Priority 3: Voice with "Turkish" or "Türk" in the name
   if (!best) best = voices.find(v => /turk|türk/i.test(v.name));
 
+  voicesReady = true;
   if (best) {
     cachedTurkishVoice = best;
-    voicesReady = true;
+    hasTurkishVoice = true;
     console.log('Turkish voice found:', best.name, best.lang);
   } else {
-    console.warn('No Turkish voice available — pronunciation will use lang hint only');
-    voicesReady = true;
+    hasTurkishVoice = false;
+    console.log('No native Turkish voice — will use Google TTS fallback');
   }
   return best;
 }
 
-function speak(text) {
-  if (!('speechSynthesis' in window)) return;
-  window.speechSynthesis.cancel();
-
-  const doSpeak = () => {
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = 'tr-TR';
-    u.rate = 0.82;
-    u.pitch = 1;
-
-    // If we haven't found a voice yet, try now
-    if (!cachedTurkishVoice && !voicesReady) findTurkishVoice();
-    // Force-set the Turkish voice so the browser doesn't pick English
-    if (cachedTurkishVoice) {
-      u.voice = cachedTurkishVoice;
-    }
-    window.speechSynthesis.speak(u);
-  };
-
-  // Voices may not be loaded yet — wait briefly if needed
-  if (!voicesReady && window.speechSynthesis.getVoices().length === 0) {
-    // Force a small delay for voices to populate
-    setTimeout(() => {
-      findTurkishVoice();
-      doSpeak();
-    }, 150);
-  } else {
-    doSpeak();
+// Google Translate TTS — works without API key, always speaks real Turkish
+function speakWithGoogle(text) {
+  try {
+    // Google TTS has a ~200 char limit per request, so truncate if needed
+    const cleanText = text.substring(0, 200);
+    const url = `https://translate.google.com/translate_tts?ie=UTF-8&tl=tr&client=tw-ob&q=${encodeURIComponent(cleanText)}`;
+    const audio = new Audio(url);
+    audio.playbackRate = 0.9;
+    audio.volume = 1.0;
+    audio.play().catch(err => {
+      console.warn('Google TTS blocked, trying speechSynthesis fallback:', err);
+      speakWithBrowser(text);
+    });
+  } catch(e) {
+    console.warn('Google TTS error:', e);
+    speakWithBrowser(text);
   }
 }
 
-// Eagerly load voices as soon as they're available
+// Browser speechSynthesis as last resort
+function speakWithBrowser(text) {
+  if (!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'tr-TR';
+  u.rate = 0.82;
+  u.pitch = 1;
+  if (cachedTurkishVoice) u.voice = cachedTurkishVoice;
+  window.speechSynthesis.speak(u);
+}
+
+// Main speak function — picks the best available method
+function speak(text) {
+  if (!text) return;
+
+  // If we know there's no native Turkish voice, go straight to Google TTS
+  if (voicesReady && !hasTurkishVoice) {
+    speakWithGoogle(text);
+    return;
+  }
+
+  // If voices haven't loaded yet, wait a moment then decide
+  if (!voicesReady) {
+    findTurkishVoice();
+    if (!hasTurkishVoice) {
+      speakWithGoogle(text);
+      return;
+    }
+  }
+
+  // We have a native Turkish voice — use browser speech
+  if (hasTurkishVoice) {
+    speakWithBrowser(text);
+  } else {
+    speakWithGoogle(text);
+  }
+}
+
+// Eagerly detect available voices
 if ('speechSynthesis' in window) {
-  // Some browsers fire this event, some don't
   window.speechSynthesis.onvoiceschanged = () => findTurkishVoice();
-  // Also try immediately (works in Firefox)
   findTurkishVoice();
-  // And retry after a short delay (Chrome sometimes needs this)
   setTimeout(() => { if (!voicesReady) findTurkishVoice(); }, 500);
   setTimeout(() => { if (!voicesReady) findTurkishVoice(); }, 1500);
 }
@@ -1877,6 +2115,361 @@ function renderAchievements() {
       </div>
     `;
   }).join('');
+}
+
+// ===== TURKISH ALPHABET DATA =====
+const TURKISH_ALPHABET = [
+  { upper: 'A', lower: 'a', sound: '"ah"', pronounce: 'a. araba' },
+  { upper: 'B', lower: 'b', sound: '"beh"', pronounce: 'be. balık' },
+  { upper: 'C', lower: 'c', sound: '"jeh"', pronounce: 'ce. cam' },
+  { upper: 'Ç', lower: 'ç', sound: '"cheh"', pronounce: 'çe. çay', special: true },
+  { upper: 'D', lower: 'd', sound: '"deh"', pronounce: 'de. deniz' },
+  { upper: 'E', lower: 'e', sound: '"eh"', pronounce: 'e. ekmek' },
+  { upper: 'F', lower: 'f', sound: '"feh"', pronounce: 'fe. fare' },
+  { upper: 'G', lower: 'g', sound: '"geh"', pronounce: 'ge. gül' },
+  { upper: 'Ğ', lower: 'ğ', sound: '"soft g"', pronounce: 'yumuşak ge. dağ', special: true },
+  { upper: 'H', lower: 'h', sound: '"heh"', pronounce: 'he. hayat' },
+  { upper: 'I', lower: 'ı', sound: '"uh"', pronounce: 'ı. ışık', special: true },
+  { upper: 'İ', lower: 'i', sound: '"ee"', pronounce: 'i. inek', special: true },
+  { upper: 'J', lower: 'j', sound: '"zheh"', pronounce: 'je. jandarma' },
+  { upper: 'K', lower: 'k', sound: '"keh"', pronounce: 'ke. kedi' },
+  { upper: 'L', lower: 'l', sound: '"leh"', pronounce: 'le. limon' },
+  { upper: 'M', lower: 'm', sound: '"meh"', pronounce: 'me. merhaba' },
+  { upper: 'N', lower: 'n', sound: '"neh"', pronounce: 'ne. nar' },
+  { upper: 'O', lower: 'o', sound: '"oh"', pronounce: 'o. okul' },
+  { upper: 'Ö', lower: 'ö', sound: '"uh" rounded', pronounce: 'ö. öğretmen', special: true },
+  { upper: 'P', lower: 'p', sound: '"peh"', pronounce: 'pe. portakal' },
+  { upper: 'R', lower: 'r', sound: '"reh"', pronounce: 're. resim' },
+  { upper: 'S', lower: 's', sound: '"seh"', pronounce: 'se. su' },
+  { upper: 'Ş', lower: 'ş', sound: '"sheh"', pronounce: 'şe. şeker', special: true },
+  { upper: 'T', lower: 't', sound: '"teh"', pronounce: 'te. toprak' },
+  { upper: 'U', lower: 'u', sound: '"oo"', pronounce: 'u. uzun' },
+  { upper: 'Ü', lower: 'ü', sound: '"ew"', pronounce: 'ü. üzüm', special: true },
+  { upper: 'V', lower: 'v', sound: '"veh"', pronounce: 've. vapur' },
+  { upper: 'Y', lower: 'y', sound: '"yeh"', pronounce: 'ye. yemek' },
+  { upper: 'Z', lower: 'z', sound: '"zeh"', pronounce: 'ze. zeytin' },
+];
+
+function renderAlphabet() {
+  const grid = document.getElementById('alphabetGrid');
+  if (grid.children.length > 0) return; // already rendered
+  grid.innerHTML = TURKISH_ALPHABET.map((l, i) => `
+    <div class="alpha-tile ${l.special ? 'special' : ''}" onclick="speakLetter(this, ${i})"
+         style="${l.special ? 'border-color: var(--accent); background: var(--accent-light);' : ''}">
+      <span class="letter">${l.upper}</span>
+      <span class="letter-lower">${l.lower}</span>
+      <span class="letter-sound">${l.sound}</span>
+    </div>
+  `).join('');
+}
+
+function speakLetter(tile, index) {
+  const l = TURKISH_ALPHABET[index];
+  // Add ripple effect
+  const ripple = document.createElement('span');
+  ripple.className = 'ripple';
+  ripple.style.width = ripple.style.height = '60px';
+  ripple.style.left = '50%';
+  ripple.style.top = '50%';
+  ripple.style.marginLeft = '-30px';
+  ripple.style.marginTop = '-30px';
+  tile.appendChild(ripple);
+  setTimeout(() => ripple.remove(), 500);
+
+  // Visual feedback
+  tile.classList.add('speaking');
+  setTimeout(() => tile.classList.remove('speaking'), 800);
+
+  // Speak the letter name in Turkish
+  speak(l.pronounce);
+}
+
+// ===== GRAMMAR DATA & RENDERING =====
+const GRAMMAR_TOPICS = [
+  {
+    id: 'vowel-harmony',
+    icon: '🎵',
+    title: 'Vowel Harmony',
+    subtitle: 'The golden rule of Turkish',
+    rules: [
+      {
+        title: 'What is Vowel Harmony?',
+        text: 'Turkish suffixes change their vowels to match the last vowel of the root word. This is the most important grammar rule in Turkish — it makes words flow smoothly.',
+      },
+      {
+        title: 'Two-Way Harmony (e/a)',
+        text: 'After front vowels (e, i, ö, ü) → use "e". After back vowels (a, ı, o, u) → use "a".',
+        examples: [
+          { tr: 'evde', en: 'at home (ev + de)', },
+          { tr: 'okulda', en: 'at school (okul + da)', },
+        ],
+      },
+      {
+        title: 'Four-Way Harmony (i/ı/u/ü)',
+        text: 'The suffix vowel matches both the backness and roundness of the last vowel in the root.',
+        table: {
+          headers: ['Last Vowel', 'Suffix Vowel', 'Example'],
+          rows: [
+            ['e, i', 'i', 'evim (my house)'],
+            ['a, ı', 'ı', 'kapım (my door)'],
+            ['o, u', 'u', 'kolum (my arm)'],
+            ['ö, ü', 'ü', 'gözüm (my eye)'],
+          ]
+        }
+      },
+    ]
+  },
+  {
+    id: 'suffixes',
+    icon: '🧩',
+    title: 'Common Suffixes',
+    subtitle: 'Building blocks of Turkish',
+    rules: [
+      {
+        title: 'Plural: -ler / -lar',
+        text: 'Add -ler after front vowels (e, i, ö, ü), -lar after back vowels (a, ı, o, u).',
+        examples: [
+          { tr: 'evler', en: 'houses', },
+          { tr: 'kitaplar', en: 'books', },
+          { tr: 'göller', en: 'lakes', },
+        ]
+      },
+      {
+        title: 'Location: -de / -da / -te / -ta',
+        text: 'Means "at/in/on". Uses vowel harmony (e/a) and consonant harmony (d after voiced consonants, t after voiceless).',
+        examples: [
+          { tr: 'evde', en: 'at home', },
+          { tr: 'parkta', en: 'at the park', },
+          { tr: 'okulda', en: 'at school', },
+        ]
+      },
+      {
+        title: 'Possession: -im / -ın / -i / -imiz / -iniz / -leri',
+        text: 'Added to nouns to show ownership. Follows four-way vowel harmony.',
+        table: {
+          headers: ['Person', 'Suffix', 'Example (ev = house)'],
+          rows: [
+            ['I (Ben)', '-im', 'evim (my house)'],
+            ['You (Sen)', '-in', 'evin (your house)'],
+            ['He/She (O)', '-i', 'evi (his/her house)'],
+            ['We (Biz)', '-imiz', 'evimiz (our house)'],
+            ['You pl. (Siz)', '-iniz', 'eviniz (your house)'],
+            ['They (Onlar)', '-leri', 'evleri (their house)'],
+          ]
+        }
+      },
+    ]
+  },
+  {
+    id: 'verbs',
+    icon: '⚡',
+    title: 'Present Tense',
+    subtitle: '-iyor / Ongoing actions',
+    rules: [
+      {
+        title: 'How It Works',
+        text: 'Take the verb stem, add -iyor (with vowel harmony: -ıyor, -uyor, -üyor), then add the personal suffix. If the stem ends in a vowel, drop it before adding -iyor.',
+      },
+      {
+        title: 'Conjugation Table',
+        text: 'Using "gelmek" (to come), stem: "gel-"',
+        table: {
+          headers: ['Person', 'Form', 'Meaning'],
+          rows: [
+            ['Ben', 'geliyorum', 'I am coming'],
+            ['Sen', 'geliyorsun', 'You are coming'],
+            ['O', 'geliyor', 'He/She is coming'],
+            ['Biz', 'geliyoruz', 'We are coming'],
+            ['Siz', 'geliyorsunuz', 'You (pl.) are coming'],
+            ['Onlar', 'geliyorlar', 'They are coming'],
+          ]
+        }
+      },
+      {
+        title: 'Negative: -miyor',
+        text: 'Replace -iyor with -miyor to make it negative.',
+        examples: [
+          { tr: 'Gelmiyorum', en: 'I am not coming', },
+          { tr: 'Anlamıyorum', en: 'I don\'t understand', },
+          { tr: 'Bilmiyorum', en: 'I don\'t know', },
+        ]
+      },
+      {
+        title: 'Question: ...iyor mu?',
+        text: 'Add "mu/mı/mi/mü" (vowel harmony) after the verb, before the personal ending.',
+        examples: [
+          { tr: 'Geliyor musun?', en: 'Are you coming?', },
+          { tr: 'Anlıyor musunuz?', en: 'Do you understand?', },
+        ]
+      },
+    ]
+  },
+  {
+    id: 'pronouns',
+    icon: '👤',
+    title: 'Personal Pronouns',
+    subtitle: 'I, you, he, she...',
+    rules: [
+      {
+        title: 'Subject Pronouns',
+        text: 'Turkish often drops the pronoun since the verb ending tells you the subject. But here they are:',
+        table: {
+          headers: ['Turkish', 'English', 'Note'],
+          rows: [
+            ['Ben', 'I', 'Often dropped'],
+            ['Sen', 'You (informal)', 'Casual / friends'],
+            ['O', 'He / She / It', 'No gender distinction!'],
+            ['Biz', 'We', ''],
+            ['Siz', 'You (formal / plural)', 'Also polite singular'],
+            ['Onlar', 'They', ''],
+          ]
+        }
+      },
+      {
+        title: 'No Grammatical Gender',
+        text: 'Turkish has no "he" vs "she" — "O" covers all. This is one of the simplest parts of Turkish grammar!',
+        examples: [
+          { tr: 'O geliyor', en: 'He/She is coming', },
+          { tr: 'O bir öğretmen', en: 'He/She is a teacher', },
+        ]
+      },
+    ]
+  },
+  {
+    id: 'negation',
+    icon: '🚫',
+    title: 'Negation & Questions',
+    subtitle: 'Saying no and asking questions',
+    rules: [
+      {
+        title: 'Değil — "is not"',
+        text: 'Use "değil" after nouns/adjectives to negate. It\'s like "is not".',
+        examples: [
+          { tr: 'Bu güzel değil', en: 'This is not beautiful', },
+          { tr: 'O öğretmen değil', en: 'He/She is not a teacher', },
+          { tr: 'Türk değilim', en: 'I am not Turkish', },
+        ]
+      },
+      {
+        title: 'Verb Negation: -me / -ma',
+        text: 'Insert -me (front vowels) or -ma (back vowels) before the tense suffix.',
+        examples: [
+          { tr: 'Gelmiyorum', en: 'I\'m not coming (gel + me + iyor + um)', },
+          { tr: 'Yapmıyorsun', en: 'You\'re not doing (yap + ma + ıyor + sun)', },
+        ]
+      },
+      {
+        title: 'Yes/No Questions: mı / mi / mu / mü',
+        text: 'Add the question particle after the word being questioned. It follows four-way vowel harmony and is written separately.',
+        examples: [
+          { tr: 'Türk müsünüz?', en: 'Are you Turkish?', },
+          { tr: 'Bu güzel mi?', en: 'Is this beautiful?', },
+          { tr: 'Çay var mı?', en: 'Is there tea?', },
+        ]
+      },
+    ]
+  },
+  {
+    id: 'word-order',
+    icon: '📝',
+    title: 'Word Order (SOV)',
+    subtitle: 'Subject-Object-Verb',
+    rules: [
+      {
+        title: 'Turkish is SOV',
+        text: 'Unlike English (SVO), Turkish puts the verb at the end. Subject → Object → Verb.',
+        examples: [
+          { tr: 'Ben kitap okuyorum', en: 'I book read (= I am reading a book)', },
+          { tr: 'Ali çay içiyor', en: 'Ali tea drinks (= Ali is drinking tea)', },
+        ]
+      },
+      {
+        title: 'Adjectives Come Before Nouns',
+        text: 'Just like English, adjectives go before the noun they describe.',
+        examples: [
+          { tr: 'güzel ev', en: 'beautiful house', },
+          { tr: 'büyük şehir', en: 'big city', },
+          { tr: 'soğuk su', en: 'cold water', },
+        ]
+      },
+    ]
+  },
+  {
+    id: 'var-yok',
+    icon: '✅',
+    title: 'Var / Yok',
+    subtitle: '"There is" / "There isn\'t"',
+    rules: [
+      {
+        title: 'Var = There is / exists',
+        text: '"Var" is one of the most useful words in Turkish. It means "there is" or "I have".',
+        examples: [
+          { tr: 'Su var mı?', en: 'Is there water?', },
+          { tr: 'Arabam var', en: 'I have a car (my car exists)', },
+          { tr: 'Burada bir restoran var', en: 'There is a restaurant here', },
+        ]
+      },
+      {
+        title: 'Yok = There isn\'t / doesn\'t exist',
+        text: '"Yok" is the opposite of "var" — it means "there isn\'t" or "I don\'t have".',
+        examples: [
+          { tr: 'Param yok', en: 'I have no money', },
+          { tr: 'Sorun yok', en: 'No problem', },
+          { tr: 'Burada banka yok', en: 'There is no bank here', },
+        ]
+      },
+    ]
+  },
+];
+
+function renderGrammar() {
+  const container = document.getElementById('grammarTopics');
+  if (container.children.length > 0) return; // already rendered
+
+  container.innerHTML = GRAMMAR_TOPICS.map(topic => `
+    <div class="grammar-topic-card" id="gt-${topic.id}">
+      <div class="grammar-topic-header" onclick="toggleGrammar('${topic.id}')">
+        <div class="gt-icon">${topic.icon}</div>
+        <div class="gt-info">
+          <h3>${topic.title}</h3>
+          <p>${topic.subtitle}</p>
+        </div>
+        <span class="gt-arrow">▼</span>
+      </div>
+      <div class="grammar-topic-body">
+        ${topic.rules.map(rule => `
+          <div class="grammar-rule">
+            <h4>${rule.title}</h4>
+            <p>${rule.text}</p>
+            ${rule.examples ? rule.examples.map(ex => `
+              <div class="grammar-example">
+                <button class="ge-speak" onclick="event.stopPropagation();speak('${ex.tr.replace(/'/g, "\\'")}')">🔊</button>
+                <span class="ge-tr">${ex.tr}</span>
+                <span class="ge-en">— ${ex.en}</span>
+              </div>
+            `).join('') : ''}
+            ${rule.table ? `
+              <table class="grammar-table">
+                <thead><tr>${rule.table.headers.map(h => `<th>${h}</th>`).join('')}</tr></thead>
+                <tbody>${rule.table.rows.map(row => `
+                  <tr>${row.map((cell, ci) => `<td class="${ci === 0 || ci === 1 ? 'gt-highlight' : ''}">${cell}</td>`).join('')}</tr>
+                `).join('')}</tbody>
+              </table>
+            ` : ''}
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleGrammar(id) {
+  const card = document.getElementById('gt-' + id);
+  const wasOpen = card.classList.contains('open');
+  // Close all
+  document.querySelectorAll('.grammar-topic-card').forEach(c => c.classList.remove('open'));
+  // Toggle the clicked one
+  if (!wasOpen) card.classList.add('open');
 }
 
 // ===== INIT =====
